@@ -1,0 +1,46 @@
+{
+  "workshoptitle": "OLVM PoC Assistant",
+  "help": "livelabs-help-oci_us@oracle.com",
+  "tutorials": [
+    {
+      "title": "Introduction",
+      "description": "Workshop goals, architecture, prerequisites, and schedule.",
+      "filename": "../../introduction/introduction.md"
+    },
+    {
+      "title": "Get Started",
+      "description": "Sign in to OCI and confirm access to the tenancy and compartment used for this workshop.",
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/cloud-login/cloud-login.md"
+    },
+    {
+      "title": "Lab 1: Build and Verify the OCI Environment",
+      "description": "Create or select a compartment, create the network, and verify SSH access to your VM.",
+      "filename": "../../environment/environment.md"
+    },
+    {
+      "title": "Lab 2: Install and Access JupyterLab",
+      "description": "Set up Python and JupyterLab, open an SSH tunnel, and test widget support.",
+      "filename": "../../jupyterlab/jupyterlab.md"
+    },
+    {
+      "title": "Lab 3: Set Up the OLVM PoC Assistant",
+      "description": "Transfer the project, install its requirements, and launch the notebook.",
+      "filename": "../../assistant-setup/assistant-setup.md"
+    },
+    {
+      "title": "Lab 4: Walk Through a Practice OLVM PoC",
+      "description": "Compare two deployment plans and investigate a synthetic readiness blocker.",
+      "filename": "../../practice-poc/practice-poc.md"
+    },
+    {
+      "title": "Lab 5: Save Your Results and Clean Up",
+      "description": "Export and reopen your practice record, then stop or remove lab resources.",
+      "filename": "../../results-cleanup/results-cleanup.md"
+    },
+    {
+      "title": "Need Help?",
+      "description": "Recovery, troubleshooting, and workshop assistance.",
+      "filename": "../../need-help/need-help.md"
+    }
+  ]
+}
