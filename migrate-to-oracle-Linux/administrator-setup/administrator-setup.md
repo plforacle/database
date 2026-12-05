@@ -68,7 +68,7 @@ Estimated Time: 30-60 minutes, plus IAM propagation and capacity requests.
     | Software source | Purpose |
     | --- | --- |
     | `ol9_baseos_latest-x86_64` | Base operating system |
-    | `ol9_appstream-x86_64` | Application packages and Automation Engine |
+    | `ol9_appstream-x86_64` | Application packages |
     | `ol9_uekr8-x86_64` | UEK Release 8 |
     | `ol9_oci_included-x86_64` | OCI packages including Oracle Cloud Agent |
 
@@ -84,7 +84,7 @@ Estimated Time: 30-60 minutes, plus IAM propagation and capacity requests.
 
     See [OSMH unregister policy requirements](https://docs.oracle.com/en-us/iaas/osmh/doc/unregister-instance.htm). Keep this policy until unregistering completes.
 
-1. Let learners create the Oracle Linux 9, x86\_64, OCI software-source profile in Lab 7. Confirm that it can use the four sources above. Keep the profile and VM in the same workshop region. Do not substitute UEK R7 or the Oracle Software source for the specified sources.
+1. Let learners create the Oracle Linux 9, x86\_64, OCI software-source profile in Lab 8. Confirm that it can use the four sources above. Keep the profile and VM in the same workshop region. Do not substitute UEK R7 or the Oracle Software source for the specified sources.
 
 ## Task 4: Validate readiness
 
@@ -92,13 +92,13 @@ Estimated Time: 30-60 minutes, plus IAM propagation and capacity requests.
 
 1. Check 1 E5 OCPU, 12 GB RAM, boot-storage allowance, custom-image allowance, networking limits, and optional backup capacity. Verify physical E5 capacity separately. OSMH requires an eligible OCI instance; do not use a Free Tier instance.
 
-1. After migration, Lab 7 verifies Oracle Cloud Agent 1.40 or later, its OSMH plugin, the four sources, registration, and inventory. An imported RHEL image can lack the agent initially. Do not enable registration against a mismatched RHEL profile before migration.
+1. After migration, Lab 8 verifies Oracle Cloud Agent 1.40 or later, its OSMH plugin, the four sources, registration, and inventory. An imported RHEL image can lack the agent initially. Do not enable registration against a mismatched RHEL profile before migration.
 
 1. If the Console cannot confirm policies, inspect its details and validate the actual required access. Do not tell learners to ignore a warning. Fix missing dynamic-group membership, domain references, scope, or source permissions before dependent actions.
 
 1. Preserve the public subnet's internet-gateway route and working egress. The required path does not need a management station, private connectivity, or a new service-gateway route on the public route table.
 
-1. Record which IAM and software-source objects are workshop-only. Only those objects are eligible for removal during Lab 8 cleanup after dependencies are gone.
+1. Record which IAM and software-source objects are workshop-only. Only those objects are eligible for removal during cleanup at the end of Lab 8 after dependencies are gone.
 
 ## Learn More
 

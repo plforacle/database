@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Continue on the Oracle RHCK used for migration in Lab 4. Uptrack is the Ksplice client. It downloads and applies supported kernel fixes without rebooting the system. You will inspect available patches, apply them when available, and check the boot identity and application response afterward. Lab 6 introduces UEK after this patching test is complete.
+Continue on the Oracle RHCK used for migration in Lab 5. Uptrack is the Ksplice client. It downloads and applies supported kernel fixes without rebooting the system. You will inspect available patches, apply them when available, and check the boot identity and application response afterward. Lab 7 introduces UEK after this patching test is complete.
 
 **BYOI (Bring Your Own Image)** means importing your own operating-system image into OCI to create a VM. In this workshop, you imported the prepared workshop RHEL image, launched a VM from it, and migrated that VM to Oracle Linux.
 
@@ -26,7 +26,7 @@ Estimated Time: 30 minutes
 
 ### Prerequisites
 
-Complete the migration, report review, reboot, and webpage checks in Lab 4. Keep the script-generated migration reports unchanged. Use the same healthy Oracle Linux 9.8 destination VM, still running its maintained Oracle RHCK, with internet access and sudo privileges.
+Complete the migration, report review, reboot, and webpage checks in Lab 5. Keep the script-generated migration reports unchanged. Use the same healthy Oracle Linux 9.8 destination VM, still running its maintained Oracle RHCK, with internet access and sudo privileges.
 
 To complete the full live-patching test, at least one available patch must actually be applied. A successful client installation or no-updates check is a useful result, but leaves the patch-application test incomplete. Resolve access, kernel-support, or availability issues with the workshop owner before claiming the full test passed.
 
@@ -45,7 +45,7 @@ To complete the full live-patching test, at least one available patch must actua
     </copy>
     ```
 
-    Confirm the running kernel belongs to Oracle, has no `uek` in its version, and is the RHCK verified in Lab 4. Keep this SSH session open so `REPORT` remains available. If you reconnect, set `REPORT` to the directory printed above.
+    Confirm the running kernel belongs to Oracle, has no `uek` in its version, and is the RHCK verified in Lab 5. Keep this SSH session open so `REPORT` remains available. If you reconnect, set `REPORT` to the directory printed above.
 
 1. Check the application before patching:
 
@@ -176,12 +176,9 @@ To complete the full live-patching test, at least one available patch must actua
 
 ## Task 5: Complete the lab
 
-1. The live-patching exercise is complete when Tasks 3 and 4 confirm that patches were applied, the boot identity remained unchanged, and the application still responds. Keep the reports already saved in `$REPORT`, then continue to Lab 6: Explore Oracle Linux Kernel Choices.
+1. The live-patching exercise is complete when Tasks 3 and 4 confirm that patches were applied, the boot identity remained unchanged, and the application still responds. Keep the reports already saved in `$REPORT`, then continue to Lab 7: Explore Oracle Linux Kernel Choices.
 
     Live patches update the running kernel. Updating on-disk packages remains part of normal maintenance so that a future boot uses current software.
-
-You may now **proceed to the next lab**.
-
 ## Learn More
 
 - [Installing Ksplice on OCI BYOI](https://docs.oracle.com/en-us/iaas/oracle-linux/oci/install-ksplice.htm)

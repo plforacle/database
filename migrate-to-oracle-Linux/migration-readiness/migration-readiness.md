@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Begin this lab after importing the prepared image and launching your destination VM in Lab 1. Connect using its public IP, SSH key, and `cloud-user` account. You verified cleanup in Lab 1; no registration is required here.
+Begin this lab after launching your destination VM in Lab 1 and deploying Shipment Tracker in Lab 2. Connect using its public IP, SSH key, and `cloud-user` account. You verified cleanup in Lab 1; no registration is required here.
 
 In this lab, inspect the operating system, running kernel, disk space, RPM database, repositories, and package vendors. Then execute the pinned migration script in dry-run mode.
 
@@ -20,7 +20,7 @@ Estimated Time: 30 minutes
 
 ### Prerequisites
 
-Complete Lab 1, including the connection and verification checks in Task 7. Connect as cloud-user to the destination VM. Apache must already serve MIGRATION_WORKLOAD_OK. No Red Hat registration or additional packages are needed.
+Complete Lab 1 and verify Shipment Tracker on RHEL in Lab 2. Connect as cloud-user to the destination VM. Apache must already serve MIGRATION_WORKLOAD_OK. No Red Hat registration or additional packages are needed.
 
 ## Task 1: Assess the source operating system
 
@@ -78,7 +78,7 @@ Complete Lab 1, including the connection and verification checks in Task 7. Conn
     </copy>
     ```
 
-    No third-party packages are expected in the prepared workshop image.
+    If you used Oracle's repositories in Lab 2, expect Oracle-supplied PHP packages and dependencies here. RPM can also list imported signing keys as `gpg-pubkey` with no vendor. Review unfamiliar packages and compare the planned changes for your application in Task 3.
 
 ## Task 2: Download and verify the pinned migration script
 
@@ -110,13 +110,7 @@ Complete Lab 1, including the connection and verification checks in Task 7. Conn
     </copy>
     ```
 
-    Expected output:
-
-    ```text
-    <copy>
-    migrate-to-oracle-linux.sh: OK
-    </copy>
-    ```
+    Continue when the checksum command prints `migrate-to-oracle-linux.sh: OK`. If verification fails, stop before running the script.
 
 1. Make the verified script executable and check its version:
 
@@ -154,15 +148,35 @@ Complete Lab 1, including the connection and verification checks in Task 7. Conn
 
     Follow the state and log paths printed by your own run. The state directory contains package plans and HTML reports, including `migration-rpm-map.html`. These describe a proposed conversion. A package listed as unavailable during assessment can be removed or replaced later in the actual migration.
 
+    In the same VM SSH session, run the command below. At the prompt, paste the full directory printed after `State:` in your dry-run output and press Enter.
+
+    ```bash
+    <copy>
+    read -r -p 'Dry-run State directory: ' DRY_RUN_DIR
+    </copy>
+    ```
+
+    Then run this block to list packages without an Oracle replacement and display the proposed Apache and PHP matches.
+
+    ```bash
+    <copy>
+    sudo cat "$DRY_RUN_DIR/unavailable-reinstall.nevra"
+    sudo awk -F '\t' 'NR == 1 || $3 ~ /^(httpd|php)(-|$)/ {print $1, $2, $9}' \
+      "$DRY_RUN_DIR/migration-rpm-map.tsv"
+    </copy>
+    ```
+
+    Save the dry-run state and log paths in your workshop notes. Keep the dry-run report for comparison with the completed conversion report in Lab 5. Review the planned changes to `httpd`, `php`, `php-fpm`, and their dependencies. If a required package would be removed, has no Oracle replacement, or has a proposed change you cannot verify, resolve it with the workshop owner before converting the VM.
+
     ![The completed dry run shows package counts, the Oracle Linux 9.8 RHCK target, and state, log, and HTML report paths.](images/migration-dry-run-summary.png "The completed dry run shows package counts, the Oracle Linux 9.8 RHCK target, and state, log, and HTML report paths.")
 
     The dry run does not perform the package conversion or test the next boot. It writes assessment files and reports, so successful completion is not proof that the migration has finished.
 
-    If the run reports an error, resolve it with the workshop owner before moving to Lab 4. Pay particular attention to source or target compatibility, the running kernel, RPM database errors, disk space, and access to Oracle repositories. Do not bypass a failed check to continue.
+    If the run reports an error, resolve it with the workshop owner before moving to Lab 5. Pay particular attention to source or target compatibility, the running kernel, RPM database errors, disk space, and access to Oracle repositories. Do not bypass a failed check to continue.
 
 ## Task 4: Create a boot-volume backup (Optional)
 
-This task is optional. To skip it, keep Apache running and continue to Lab 4: Migrate to Oracle Linux. You can rebuild this disposable workshop VM from the imported prepared image if needed. Rebuilding loses all changes since image capture, so download any results you need first.
+This task is optional. To skip it, keep Apache running and continue to Lab 5: Migrate to Oracle Linux. You can rebuild this disposable workshop VM from the imported prepared image if needed. Rebuilding loses all changes since image capture, so download any results you need first.
 
 1. If you want to retain your current VM state, confirm backup permission, storage allowance, and cost before creating the boot-volume backup below.
 
@@ -204,7 +218,7 @@ This task is optional. To skip it, keep Apache running and continue to Lab 4: Mi
 
 1. Record the backup OCID and creation time in your workshop notes. See [Recovery](../recovery/recovery.md) for the rebuild and backup restore procedures. Do not assume the migration tool provides an automatic rollback.
 
-You may now **proceed to the next lab**.
+1. Continue to Lab 5 after the dry run succeeds and any backup you chose is Available.
 
 ## Learn More
 

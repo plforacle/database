@@ -2,7 +2,7 @@
 
 ## Introduction
 
-After completing the readiness checks and dry run in Lab 3, convert the RHEL VM to Oracle Linux 9.8. The script replaces distribution release packages, configures Oracle repositories, replaces packages with Oracle builds, installs Oracle Linux RHCK, and writes migration reports.
+After completing the readiness checks and dry run in Lab 4, convert the RHEL VM to Oracle Linux 9.8. The script replaces distribution release packages, configures Oracle repositories, replaces packages with Oracle builds, installs Oracle Linux RHCK, and writes migration reports.
 
 The VM remains the same OCI instance. Its operating-system identity, repositories, packages, and kernel change.
 
@@ -13,17 +13,19 @@ In this lab, you will:
 - Execute a same-major-version in-place migration.
 - Review package and repository changes.
 - Reboot into an Oracle Linux RHCK.
-- Confirm that SSH and the workload survived the conversion.
+- Verify SSH and the original Apache page after the reboot.
+- Confirm that Shipment Tracker can read the existing Packed event and save a new Dispatched event.
 
 Estimated Time: 40 minutes
 
 
 ### Prerequisites
 
-- Complete [Lab 3: Assess Readiness and Protect the Source](../workshops/tenancy/index.html?lab=migration-readiness#Introduction), including a successful dry run and review of the proposed package changes. Resolve any reported errors before continuing.
-- Choose the recovery path described in Lab 3. If you created a boot-volume backup, confirm that it is Available and restart Apache before continuing.
+- Complete [Lab 4: Assess Readiness and Protect the Source](../workshops/tenancy/index.html?lab=migration-readiness#Introduction), including a successful dry run and review of the proposed package changes. Resolve any reported errors before continuing.
+- Choose the recovery path described in Lab 4. If you created a boot-volume backup, confirm that it is Available and restart Apache before continuing.
 - Use the same RHEL workshop VM with working internet access, SSH access, and sudo privileges. Confirm that Apache serves `MIGRATION_WORKLOAD_OK`.
-- Keep the verified migration script from Lab 3 in `$HOME/ol-migration`. Use that pinned script for this lab.
+- Keep the Shipment Tracker URL and the displayed UTC time and numeric `Packed` value for order 1042 from Lab 2. Leave the shipment Packed until Task 4.
+- Keep the verified migration script from Lab 4 in `$HOME/ol-migration`. Use that pinned script for this lab.
 
 ## Task 1: Execute the migration
 
@@ -49,7 +51,7 @@ Estimated Time: 40 minutes
     - Replace packages with Oracle builds. This same-release migration uses exact package matches where available and nearest-release replacements where needed.
     - Install the selected RHCK kernel, set the boot default, and write the final reports.
 
-    This workshop uses the script version verified in Lab 3. The current repository documentation can describe newer versions.
+    This workshop uses the script version verified in Lab 4. The current repository documentation can describe newer versions.
 
 1. Check the completion result. Continue only after the script reports `Migration completed.` If it reports an error, keep the displayed log path and review it with the workshop owner before retrying. The documentation explains the migration modes and report files; use the log from your run to identify the failed operation.
 
@@ -91,15 +93,57 @@ Estimated Time: 40 minutes
 
 1. Open and read the migration HTML report:
 
-    **Prepare the reports on the VM.** In your existing SSH session, use the **State:** directory saved in Task 1. Replace `<run-id>` below with its timestamp. Use the completed migration run, not the Lab 3 dry run.
+    **Prepare the reports on the VM.** In your existing SSH session, run each prompt separately. Paste the full directory following **State:** from the indicated run and press Enter.
+
+    First, enter the completed migration directory from Lab 5, Task 1:
 
     ```bash
     <copy>
-    RUN_DIR="/var/lib/migrate-to-oracle-linux/<run-id>"
-    mkdir -p "$HOME/ol-migration-reports"
-    sudo install -m 0644 "$RUN_DIR"/*.html "$HOME/ol-migration-reports/"
+    read -r -p 'Completed migration State directory: ' RUN_DIR
     </copy>
     ```
+
+    Next, enter the dry-run directory from Lab 4:
+
+    ```bash
+    <copy>
+    read -r -p 'Lab 4 dry-run State directory: ' DRY_RUN_DIR
+    </copy>
+    ```
+
+    Check that the directories are different and all five source files exist, then copy the reports:
+
+    ```bash
+    <copy>
+    (
+      set -e
+      if [[ -z "$RUN_DIR" || -z "$DRY_RUN_DIR" || "$RUN_DIR" -ef "$DRY_RUN_DIR" ]]; then
+        echo 'Enter two different State directories.' >&2
+        exit 1
+      fi
+      migration_reports=(
+        "$RUN_DIR/migration-rpm-map.html"
+        "$RUN_DIR/reinstalled-oracle-exact.html"
+        "$RUN_DIR/reinstalled-oracle-nearest.html"
+        "$RUN_DIR/not-reinstalled-oracle.html"
+      )
+      dry_report="$DRY_RUN_DIR/migration-rpm-map.html"
+      for report in "${migration_reports[@]}" "$dry_report"; do
+        if ! sudo test -f "$report"; then
+          printf 'Missing report: %s\n' "$report" >&2
+          exit 1
+        fi
+      done
+      dest="$HOME/ol-migration-reports"
+      mkdir -p "$dest"
+      sudo install -m 0644 "${migration_reports[@]}" "$dest/"
+      sudo install -m 0644 "$dry_report" "$dest/dry-run-rpm-map.html"
+      printf 'Copied five reports to %s\n' "$dest"
+    )
+    </copy>
+    ```
+
+    Continue when you see `Copied five reports`. If you see a missing report or directory error, check the paths against the two run summaries and repeat the prompts.
 
     **Download the reports to your computer.** Open a second terminal on your **local computer**. Run the following command there, replacing `<public-ip>` with your VM's public IP:
 
@@ -109,7 +153,7 @@ Estimated Time: 40 minutes
     </copy>
     ```
 
-    **Open and read the report.** In the **local browser**, press **Ctrl+O**. Open the downloaded `ol-migration-reports` folder in the local directory where you ran SCP and select `migration-rpm-map.html`. Compare the original packages with their Oracle replacements, noting version changes and any exceptions. Ask the workshop owner about unfamiliar exceptions before continuing.
+    **Open and compare the reports.** In the **local browser**, press **Ctrl+O** and open `migration-rpm-map.html` from the downloaded `ol-migration-reports` folder. Open `dry-run-rpm-map.html` in another tab. Compare the completed changes to Apache and PHP packages with the dry-run plan. Ask the workshop owner about unfamiliar exceptions before continuing.
 
     The other HTML reports provide more detail when needed:
 
@@ -166,7 +210,24 @@ Estimated Time: 40 minutes
 
     If the page is unavailable, keep the migration log and ask the workshop owner to investigate before continuing.
 
-You may now **proceed to the next lab**.
+## Task 4: Verify existing shipment history and save a dispatch
+
+1. In the new VM SSH session, check the services and read the saved order before reopening Shipment Tracker:
+
+    ```bash
+    <copy>
+    systemctl is-active httpd php-fpm
+    sudo cat /var/www/relay/data/1042.json
+    </copy>
+    ```
+
+    Both services should report `active`. The saved record should contain the same numeric `Packed` value you recorded in Lab 2, with no `Dispatched` event yet. If the file is missing, the value differs, or a service is inactive, stop and review the result with the workshop owner. Opening the app with a missing record can create a fresh order 1042 and obscure the missing history.
+
+1. From the same workstation and network you used in Lab 2, open the direct Shipment Tracker URL saved in your notes, `http://<public-ip>/shipment/?order=1042`. Confirm that order **1042** shows **Packed** and the same UTC timestamp in **Shipment history**. This verifies that the app can read the event saved on RHEL.
+
+1. Select **Mark as dispatched**, then refresh the page. Confirm that the order shows **Dispatched** and that **Shipment history** shows the new **Dispatched** event and the original **Packed** event with its unchanged timestamp. Record both UTC timestamps in your workshop notes. This verifies that the app can save and reload a new event on Oracle Linux.
+
+    Continue to Lab 6 to explore Ksplice on the same VM.
 
 ## Learn More
 

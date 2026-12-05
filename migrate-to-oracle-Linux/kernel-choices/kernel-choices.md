@@ -2,7 +2,7 @@
 
 ## Introduction
 
-You migrated to Oracle Linux RHCK in Lab 4 and tested Ksplice on that running kernel in Lab 5. In this lab, install Unbreakable Enterprise Kernel (UEK) 8, select it for boot, reboot, and verify the running kernel. Keep the working RHCK installed.
+You migrated to Oracle Linux RHCK in Lab 5 and tested Ksplice on that running kernel in Lab 6. In this lab, install Unbreakable Enterprise Kernel (UEK) 8, select it for boot, reboot, and verify the running kernel. Keep the working RHCK installed.
 
 Kernel choice depends on workload requirements, hardware, and software certification. This lab demonstrates switching from RHCK to UEK. This deliberate reboot happens after the Ksplice test is complete; it does not invalidate the earlier demonstration of live patching without a reboot.
 
@@ -18,7 +18,7 @@ Estimated Time: 30 minutes
 
 ### Prerequisites
 
-Complete Labs 4 and 5 and retain the Ksplice patch results. Use the same Oracle Linux 9.8 x86\_64 destination VM, still running RHCK, and keep your SSH key and connection details available. Run these changes only on the workshop VM.
+Complete Labs 5 and 6 and retain the Ksplice patch results. Use the same Oracle Linux 9.8 x86\_64 destination VM, still running RHCK, and keep your SSH key and connection details available. Run these changes only on the workshop VM.
 
 ## Task 1: Check the current kernel and compare choices
 
@@ -32,7 +32,7 @@ Complete Labs 4 and 5 and retain the Ksplice patch results. Use the same Oracle 
     </copy>
     ```
 
-    Expect `ID="ol"`, `VERSION_ID="9.8"`, and a running RHCK version without `uek`. The default kernel should match the booted RHCK used in Lab 5. Its `uname -r` value remains the boot version even after Ksplice has advanced the effective kernel version.
+    Expect `ID="ol"`, `VERSION_ID="9.8"`, and a running RHCK version without `uek`. The default kernel should match the booted RHCK used in Lab 6. Its `uname -r` value remains the boot version even after Ksplice has advanced the effective kernel version.
 
 1. Inspect the installed kernels and available repositories:
 
@@ -172,10 +172,13 @@ Complete Labs 4 and 5 and retain the Ksplice patch results. Use the same Oracle 
 
     ![Browser displaying the Oracle Linux Migration Workshop page over HTTP after the kernel change, with the MIGRATION_WORKLOAD_OK marker and a message that the page must remain available before and after migration.](images/application-after-kernel-change.png "Browser displaying the Oracle Linux Migration Workshop page over HTTP after the kernel change, with the MIGRATION_WORKLOAD_OK marker and a message that the page must remain available before and after migration.")
 
-    You have completed Lab 6. Keep your VM, kernel results, and patching results for review. Continue to Lab 7 to register and manage this same VM with OSMH.
+1. From the workstation you used in Lab 5, open the direct Shipment Tracker URL saved in your notes, `http://<public-ip>/shipment/?order=1042`. Refresh the page and confirm that order **1042** shows **Dispatched**. In **Shipment history**, compare the **Packed** and **Dispatched** UTC timestamps with your Lab 5 notes. Both timestamps should match after the UEK reboot.
 
-You may now **proceed to the next lab**.
+    ![Shipment Tracker shows order 1042 as Dispatched, with both UTC timestamps visible in Shipment history.](images/shipment-history-after-uek-reboot.png "Order 1042 after the UEK reboot")
 
+    The dates and times shown are from one workshop run. Use the values you recorded in Lab 5 for your comparison.
+
+    You have completed Lab 7. Keep your VM, kernel results, and patching results for review. Continue to Lab 8 to register and manage this same VM with OSMH.
 ## Learn More
 
 - [Oracle Linux 9.8 kernel installation guidance](https://docs.oracle.com/en/operating-systems/oracle-linux/9/relnotes9.8/ol9-features-Installation.html)
