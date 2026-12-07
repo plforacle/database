@@ -1,0 +1,27 @@
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1e2e36;background:#f4f5f1;font-size:16px}
+*{box-sizing:border-box}body{margin:0}header{background:#152e35;color:white;border-bottom:4px solid #c3e580}
+.bar,main{max-width:1120px;margin:auto;padding:0 36px}.bar,.heading,.route,.labeltop,.labelrow,footer{display:flex;align-items:center;justify-content:space-between}
+.bar{height:70px}.brand{display:flex;align-items:center;gap:13px;font-size:23px;font-weight:700;letter-spacing:-1px}
+.brand i{display:block;width:30px;height:23px;transform:skew(-20deg);background:repeating-linear-gradient(to right,#c3e580 0 7px,transparent 7px 11px)}
+.division,.crumb,.subtitle,.history p,.action p,footer{font-size:15px}.division{color:#d0dedb}
+.crumb{margin:32px 0 19px;color:#576864}.crumb span{padding:0 8px;color:#8e9a95}.heading{gap:16px;margin-bottom:24px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4.3vw,56px);letter-spacing:-.052em;line-height:1.08}
+.reference,small,.labeltop,.labelrow,.serial,time{font-family:"Courier New",monospace}
+.reference,small{font-size:12px;font-weight:bold;letter-spacing:.09em}.reference{color:#475953}
+.card{background:#fff;border:1px solid #d4dbd5;border-radius:12px}.summary{display:grid;grid-template-columns:1.6fr 1fr;overflow:hidden}
+.detail,.history,.action{padding:30px}.pill{display:inline-flex;align-items:center;gap:8px;background:#fff1cf;color:#74500b;border-radius:20px;font-size:14px;font-weight:700;padding:6px 13px}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.pill.sent{color:#195e46;background:#def2df}
+.detail h2{font-size:clamp(28px,3.5vw,43px);letter-spacing:-.045em;margin:17px 0 6px}.subtitle,.history p,.action p{color:#51635f;line-height:1.5}
+.route{justify-content:start;gap:24px;border-top:1px solid #dde4de;margin-top:24px;padding-top:17px}.route small,.action small{display:block;text-transform:uppercase;color:#56665c;margin-bottom:6px}.arrow{color:#62786e}
+.art{display:grid;place-items:center;background-color:#ccd8c6;background-image:repeating-linear-gradient(130deg,transparent 0 27px,#b8c8b6 27px 28px);padding:24px;overflow:hidden}
+.label{width:210px;transform:rotate(-7deg);padding:15px 18px 12px;background:#fffef4;box-shadow:3px 5px 0 #899c8680;color:#233831}
+.labeltop,.labelrow,.serial{font-size:11px;letter-spacing:.08em}.labeltop{border-bottom:2px solid;padding-bottom:8px;font-weight:bold}.labeltop b{background:#233831;color:white;padding:3px}
+.way{font-weight:800;font-size:30px;letter-spacing:-.06em;margin:10px 0}.way span{font-size:21px}.labelrow{border-bottom:1px dashed;padding-bottom:8px}.barcode{height:27px;margin:10px 0 4px;background:repeating-linear-gradient(90deg,#223532 0 2px,transparent 2px 4px,#223532 4px 5px,transparent 5px 9px,#223532 9px 13px,transparent 13px 15px)}.serial{text-align:center}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:18px}.history h2,.action h2{font-size:24px;letter-spacing:-.035em}
+ol{padding:0;margin:18px 0 0;list-style:none}li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid #dee5df;flex-wrap:wrap}li:before{content:"";width:9px;height:9px;border-radius:50%;background:#397260}time{font-size:12px;color:#53645d;margin-left:auto}.history p{font-size:14px;margin-top:4px}
+.action{background:#e9efdf}.action p{margin:8px 0 16px}.action button{width:100%;background:#214f43;color:#fff;border:0;border-radius:7px;padding:13px 16px;text-align:left;font:600 16px inherit;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}.action button:hover{background:#143d33}.action button:focus-visible{outline:3px solid #3564aa;outline-offset:3px}button span{float:right}
+footer{border-top:1px solid #d3dbd4;margin:24px 0;padding-top:16px;font-size:13px;color:#52635e;gap:12px}
+@media(max-width:760px){.bar,main{padding:0 18px}.detail,.history,.action{padding:20px}.grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr minmax(140px,.6fr)}.label{transform:rotate(-7deg) scale(.8)}.art{padding:0}.reference{display:none}}
+@media(max-width:520px){.summary{grid-template-columns:1fr}.art{display:none}.division{font-size:12px}.route{gap:16px}footer{flex-wrap:wrap}time{margin-left:21px}}
+
+.orders,.orders form{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.orders{margin:0 0 18px;justify-content:space-between;gap:12px}.orders label{font-weight:600}.orders select,.orders input,.orders button{font:inherit;padding:8px;border:1px solid #adbdb2;border-radius:6px}.orders button{background:#214f43;color:white;cursor:pointer}

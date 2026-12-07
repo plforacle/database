@@ -57,7 +57,7 @@ Estimated Time: 45 minutes
     </copy>
     ```
 
-    On macOS or Linux, run:
+    On macOS, run `shasum -a 256` followed by the path to your QCOW2 file. On Linux, run:
 
     ```bash
     <copy>

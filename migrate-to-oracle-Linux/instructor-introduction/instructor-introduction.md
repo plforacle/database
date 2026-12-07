@@ -73,30 +73,31 @@ Give each authorized student the following before the student workshop:
 - A readiness checklist for each student's own tenancy: region, dedicated compartment, networking, image import, Compute, OSMH permissions, and quotas. Confirm the E5 shape with 1 OCPU and 12 GB memory and a boot volume of at least 50 GB or the image minimum.
 - The complete object-read PAR URL for the validated artifact `rhel-9-8-apache-source-image-20261025-0915`, with an expiration that covers the planned imports. Send it privately for Student Lab 1, Task 5. Students import it as the custom image `rhel-9-8-apache-source`.
 - Confirmation that the export contains RHEL 9.8 x86\_64, an enabled and active Apache application serving `MIGRATION_WORKLOAD_OK`, no Red Hat registration certificates, and both subscription plugins disabled.
+- Confirmation from a fresh pilot VM that `cloud-user` accepts the distinct learner key and its authorized key file lists only that fingerprint. See [Instructor Lab 2, Task 8](../launch-baseline-rhel/launch-baseline-rhel.md).
 - The tested shape and sizing, plus a contact if the PAR expires or an import or capacity check fails.
 
-Instructor Lab 2 produces a new candidate export named `rhel-9-8-apache-source.oci`. That filename does not identify the existing tested artifact. Keep the validated artifact above for current delivery. Before using a replacement, pilot Student Labs 1 through 8, with Lab 2 optional. Record the candidate object name, checksum, test results, and approval. Then update the expected artifact in Student Lab 1 and the instructor handoff together. Do not relabel a new build as the October 25 tested artifact.
+Instructor Lab 2 produces a new candidate export named `rhel-9-8-apache-source.oci`. That filename does not identify the existing tested artifact. Keep the validated artifact above for current delivery. Before using a replacement, pilot Student Labs 1 through 8. Student Lab 3 is optional. Record the candidate object name, checksum, test results, and approval. Then update the expected artifact in Student Lab 1 and the instructor handoff together. Do not relabel a new build as the October 25 tested artifact.
 
-Before teaching, complete the student entry pages and Student Lab 1 with a permitted test account in a learner-owned tenancy to verify that students can create a network, import the export, launch the image, and pass the application and registration checks. A successful export alone does not verify this student path.
+Before teaching, complete the student entry pages and Student Lab 1 with a permitted test account in a learner-owned tenancy to verify that students can create a network, import the export, launch the image, and pass the application and registration checks. On the separate learner test VM, pilot [Student Lab 2](../deploy-shipment-tracker/deploy-shipment-tracker.md) in order. Check the prerequisites and use the documented Oracle repository procedure if packages are missing and you have no signed RHEL RPM bundle. Verify RHEL 9.8 and the ZIP checksum, deploy Shipment Tracker, then use the direct browser URL to record order 1042's Packed timestamp.
 
-Pilot Student Labs 4 and 5 on a disposable VM from the prepared image before class. Verify that the migrated Oracle RHCK has actual Ksplice updates available and that they can be applied. Students complete Ksplice on RHCK in Lab 5 before installing UEK in Lab 6. Patch availability changes, so the earlier test's patch count is not a guarantee for a later class.
+Continue the pilot through Student Labs 4 through 6 on that test VM before class. After the migration reboot in Lab 5, verify that order 1042 still has its original Packed timestamp and that a new Dispatched event persists after a refresh. Verify that the migrated Oracle RHCK has Ksplice updates available and that they can be applied. Students complete Ksplice on RHCK in Student Lab 6 before installing UEK in Student Lab 7. Patch availability changes, so the earlier test's patch count is not a guarantee for a later class.
 
-## Required OSMH and Automation Engine Preparation
+## Required OSMH Preparation
 
-Student Lab 7 is required and uses the same migrated VM. Student Lab 8 is also required and depends on Labs 6 and 7. Only Student Lab 2 is optional. An independent OSMH exercise does not replace Student Lab 7.
+Student Lab 8 is required and uses the VM from the earlier migration labs. Only Student Lab 3 is optional.
 
 Ask the learner's tenancy administrator to complete [Administrator setup](../administrator-setup/administrator-setup.md) before the workshop. Confirm OSMH user and instance permissions, vendor-source access, and permission to configure Oracle Cloud Agent plugins.
 
-Pilot Labs 6 through 8 on the exact candidate image after migration. Verify UEK 8, Oracle Cloud Agent 1.40 or later, Active OSMH registration, and visible package inventory. The Oracle Linux 9 x86\_64 profile must attach these four sources:
+Pilot Student Labs 7 and 8 on the exact candidate image after migration. Verify UEK 8, Oracle Cloud Agent 1.40 or later, Active OSMH registration, and visible package inventory. The Oracle Linux 9 x86\_64 profile must attach these four sources:
 
 - `ol9_baseos_latest-x86_64`
 - `ol9_appstream-x86_64`
 - `ol9_uekr8-x86_64`
 - `ol9_oci_included-x86_64`
 
-Verify a suitable package update when available and confirm that Apache still serves `MIGRATION_WORKLOAD_OK`. If no suitable update is available, record that outcome without claiming an update was applied. Keep AppStream attached for the required Automation Engine installation in Lab 8.
+Verify a suitable package update when available and confirm that Apache still serves `MIGRATION_WORKLOAD_OK`. If no suitable update is available, record that outcome without claiming an update was applied.
 
-Complete Lab 8's automated Oracle Linux 9.8, UEK, Apache, and application checks twice. Save the playbook recap and reports before following the learner cleanup steps. Those steps remove learner resources; retain instructor image assets only while needed and account for their storage costs.
+Save the learner results and follow the cleanup steps at the end of Student Lab 8. Retain instructor image assets only while needed and account for their storage costs.
 
 ## Learn More
 

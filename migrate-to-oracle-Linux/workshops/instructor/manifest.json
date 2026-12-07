@@ -9,7 +9,7 @@
     },
     {
       "title": "Lab 1: Acquire and Import the RHEL Source Image",
-      "description": "Obtain and import the authorized raw RHEL image.",
+      "description": "Obtain and import the authorized RHEL 9.8 QCOW2 guest image.",
       "filename": "../../acquire-import-rhel/acquire-import-rhel.md"
     },
     {

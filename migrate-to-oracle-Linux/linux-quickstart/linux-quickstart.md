@@ -6,7 +6,7 @@ The migration labs use Linux commands to inspect the operating system, manage pa
 
 Working on the RHEL VM created in Lab 1, you will navigate directories, manage practice files, search text, and run a small script. You will also inspect permissions, processes, storage, networking, and Apache, then combine several commands into a system-readiness report. Each exercise explains what the commands do and what to look for in their output.
 
-Practice files stay in your home directory, and the system and Apache checks are read-only. If you are already comfortable with these Linux tasks, continue directly from Lab 1 to Lab 3.
+Practice files stay in your home directory, and the system and Apache checks are read-only. If you are already comfortable with these Linux tasks, continue directly from Lab 2 to Lab 4.
 
 ### Objectives
 
@@ -21,11 +21,11 @@ Estimated Time: 60 minutes
 
 ### Prerequisites
 
-Complete Lab 1, including the connection and verification checks in Task 7. Connect as `cloud-user` to the destination VM. Apache must already serve `MIGRATION_WORKLOAD_OK`. No Red Hat registration or additional packages are needed.
+Complete Lab 1 and deploy Shipment Tracker in Lab 2. Connect as `cloud-user` to the destination VM. Apache must already serve `MIGRATION_WORKLOAD_OK`. No Red Hat registration or additional packages are needed.
 
 ## Task 1: Identify your system and use command help
 
-Identify your user account, VM, operating system, and running kernel, then practice finding command help. These checks help you confirm that you are connected to the workshop VM and recognize the OS and kernel changes made in Labs 4 and 6.
+Identify your user account, VM, operating system, and running kernel, then practice finding command help. These checks help you confirm that you are connected to the workshop VM and recognize the OS and kernel changes made in Labs 5 and 7.
 
 1. Inspect your identity and environment:
 
@@ -56,7 +56,7 @@ Identify your user account, VM, operating system, and running kernel, then pract
 
 ## Task 2: Navigate and manage practice files
 
-Practice creating directories and files, copying and renaming them, and comparing their contents. You will use directory navigation to work with the migration script in Lab 3 and locate reports in Lab 4; file comparison also helps you understand the before-and-after checks in Lab 5.
+Practice creating directories and files, copying and renaming them, and comparing their contents. You will use directory navigation to work with the migration script in Lab 4 and locate reports in Lab 5; file comparison also helps you understand the before-and-after checks in Lab 6.
 
 1. Create a workspace and an example file:
 
@@ -148,7 +148,7 @@ Use a sample log to practice reading files, finding messages, and combining comm
 
 ## Task 4: Understand permissions and sudo
 
-Create a small script and see how file permissions affect its execution. This prepares you to make the migration script executable in Lab 3 and understand why installation and system changes in later labs require sudo.
+Create a small script and see how file permissions affect its execution. This prepares you to make the migration script executable in Lab 4 and understand why installation and system changes in later labs require sudo.
 
 1. Create a small script as your normal user:
 
@@ -212,7 +212,7 @@ Inspect disk space, memory, processes, network addresses, routes, and listening 
 
 ## Task 6: Inspect services, logs, and installed packages
 
-Check whether Apache starts at boot and is running, read its recent logs, and query installed packages. You will use service and package checks to verify the migrated system in Lab 4 and confirm application health after patching, changing kernels, and applying an OSMH update.
+Check whether Apache starts at boot and is running, read its recent logs, and query installed packages. You will use service and package checks to verify the migrated system in Lab 5 and confirm application health after patching, changing kernels, and applying an OSMH update.
 
 1. Check Apache without changing its state:
 
@@ -226,11 +226,11 @@ Check whether Apache starts at boot and is running, read its recent logs, and qu
     </copy>
     ```
 
-    Expect Apache to be `enabled` and `active`. An enabled service is configured to start at boot; an active service is running now. RPM queries the local package database. Oracle repositories are inspected after conversion in Lab 4.
+    Expect Apache to be `enabled` and `active`. An enabled service is configured to start at boot; an active service is running now. RPM queries the local package database. Oracle repositories are inspected after conversion in Lab 5.
 
 ## Task 7: Create and verify the readiness report
 
-Combine commands into a saved system summary and verify the practice files created in this lab. This brings together the output redirection and system checks used in the workshop; Lab 3 performs the migration-readiness assessment, while this report is practice in collecting and reading command output.
+Combine commands into a saved system summary and verify the practice files created in this lab. This brings together the output redirection and system checks used in the workshop; Lab 4 performs the migration-readiness assessment, while this report is practice in collecting and reading command output.
 
 1. Write `reports/readiness.txt` containing the hostname, OS name/version, kernel, root disk usage, Apache startup/running status, and the workload marker:
 
@@ -265,9 +265,7 @@ Combine commands into a saved system summary and verify the practice files creat
     </copy>
     ```
 
-    Complete only when the three PASS messages, workload marker, and `active` appear. If a workspace exercise fails, repeat that task without editing system files. Continue to Lab 3 to assess migration readiness and run the migration dry run.
-
-You may now **proceed to the next lab**.
+    Complete only when the three PASS messages, workload marker, and `active` appear. If a workspace exercise fails, repeat that task without editing system files. Continue to Lab 4 to assess migration readiness and run the migration dry run.
 
 ## Learn More
 

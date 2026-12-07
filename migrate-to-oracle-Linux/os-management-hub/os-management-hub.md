@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Complete this lab after Lab 6 to learn how OS Management Hub (OSMH) manages software inventory and package updates from the OCI Console. Lab 7 is required to complete the workshop.
+Complete this lab after Lab 7 to learn how OS Management Hub (OSMH) manages software inventory and package updates from the OCI Console. Lab 8 is required to complete the workshop.
 
 Follow Tasks 1 through 5 below using the same `ol-migrate-rhel-source` VM and its Apache application. Confirm the permissions and connectivity listed below before starting.
 
@@ -14,7 +14,7 @@ You will set up OSMH for your compartment, register this VM, and run an update j
 - Register the migrated OCI VM and view its inventory.
 - Apply an available package update and verify the job and application.
 
-Estimated Time: 40 minutes, plus agent registration and job execution time. This lab is included in the workshop schedule.
+Estimated Time: 40 minutes, plus agent registration and job execution time. Allow another 15-30 minutes to save results and clean up.
 
 ### Prerequisites
 
@@ -107,42 +107,38 @@ These prerequisites apply to Tasks 1 through 5 on the migrated VM.
 
 ## Task 2: Set up OSMH in the Console
 
-1. Sign in to the OCI Console. Select the VM's region and compartment, then open **OS Management Hub > Overview**.
+1. Sign in to the OCI Console. Select the VM's region and compartment, then open **Observability & Management > OS Management Hub > Overview**.
 
     ![The OS Management Hub Overview page with the VM region selected in the OCI Console.](images/osmh-overview-console.png "The OS Management Hub Overview page with the VM region selected in the OCI Console.")
 
-1. Confirm that your administrator completed the OSMH group, dynamic group, and policy setup. If the Console cannot confirm policies or denies access, review [Administrator setup](../administrator-setup/administrator-setup.md). Resolve required permissions before creating sources or registering the VM.
+1. Confirm with your tenancy administrator that the workshop compartment is ready for OSMH. If **Policy Advisor** shows **Configure** for `osmh-instances` or you cannot access IAM, send the administrator your region, compartment name or OCID, and the exact finding or access error. Ask them to verify that the instance dynamic group's matching rule covers the VM's compartment and its policies grant managed-instance access. The advisor checks Oracle's standard group names, so a custom group can produce a warning. Use the administrator's confirmation before registering the VM. [Administrator setup](../administrator-setup/administrator-setup.md) and [Oracle Policy Advisor guidance](https://docs.oracle.com/en-us/iaas/osmh/doc/policy-advisor.htm)
 
-1. Add the four software sources that the registration profile will use. Software sources provide the packages and updates managed by OSMH.
+1. Open **OS Management Hub > Software sources** in the VM's region. Set **Compartment** to your workshop compartment and clear any **Name** filter. Check the following four Oracle Linux 9 sources. If all four show **Active**, continue directly to **Profiles > Create profile**.
 
-    1. Return to **OS Management Hub > Software sources** in the VM's region. Check the **Compartment** filter and review the sources already listed. Reuse any required source that is already **Active**. Use the source compartment shown in the Console, which can be the root compartment.
+    | Search text | Source name to select |
+    | --- | --- |
+    | `baseos` | `ol9_baseos_latest-x86_64` |
+    | `appstream` | `ol9_appstream-x86_64` |
+    | `uekr8` | `ol9_uekr8-x86_64` |
+    | `oci_included` | `ol9_oci_included-x86_64` |
 
-        ![The OSMH Software sources page showing the compartment filter, Active sources, and Add vendor software source button.](images/osmh-software-sources-list.png "The OSMH Software sources page showing the compartment filter, Active sources, and Add vendor software source button.")
+    ![The OSMH Software sources page showing the compartment filter, Active sources, and Add vendor software source button.](images/osmh-software-sources-list.png "The OSMH Software sources page showing the compartment filter, Active sources, and Add vendor software source button.")
 
-    1. Select **Add vendor software source**. Set **OS vendor** to **Oracle**, **OS version** to **Oracle Linux 9**, and **Architecture** to **x86\_64**. Wait for the available sources to load.
+    If a source is missing, use the following steps for that source:
+
+    1. Check the main **Software sources** list in the **root compartment**. If the source is **Active** there, go directly to **Replicate software source** below. If your permissions prevent viewing root sources or performing an action, give your OSMH administrator the exact missing source names, region, and destination compartment so they can complete the remaining actions.
+
+    1. If the source is absent from root, an authorized administrator selects **Add vendor software source** in root. Choose **Oracle**, **Oracle Linux 9**, and **x86\_64**. In **Search and Filter**, search by **Name** using the table above. Select the exact source, then select **Add vendor software source** at the bottom of the form. Clear the previous **Name** filter before searching for another source. Return to the root list and confirm each source is **Active**. [Adding vendor software sources](https://docs.oracle.com/en-us/iaas/osmh/doc/add-vendor-software-sources.htm)
 
         ![Oracle, Oracle Linux 9, and x86\_64 selected when adding a vendor software source.](images/osmh-software-source-os-selection.png "Oracle, Oracle Linux 9, and x86\_64 selected when adding a vendor software source.")
 
-    1. In the **Software sources** table, use **Search and Filter** to search by **Name**. Use the search text below to find each source, then select the checkbox beside its exact name.
-
-        | Search text | Source name to select |
-        | --- | --- |
-        | `baseos` | `ol9_baseos_latest-x86_64` |
-        | `appstream` | `ol9_appstream-x86_64` |
-        | `uekr8` | `ol9_uekr8-x86_64` |
-        | `oci_included` | `ol9_oci_included-x86_64` |
-
-        Use **UEK Release 8** to match the kernel installed in Lab 6. For OCI Included Packages, select `ol9_oci_included-x86_64`; `ol9_oracle_software-x86_64` is a different source.
-
         ![The Search and Filter menu with Name available for filtering software sources.](images/osmh-software-source-name-filter.png "The Search and Filter menu with Name available for filtering software sources.")
-
-    1. Select **Add vendor software source** at the bottom of the page to add your selection. Repeat for any remaining required sources. Before each new search, remove the previous **Name** filter using the **X** beside it so that the old filter does not hide the next source.
-
-        If a required source is absent from the available list, select **Cancel** and check the main **Software sources** list with its name filters cleared. It may already have been added. Confirm the region and compartment filters before searching again.
 
         ![UEK Release 8 selected, with arrows identifying the Name filter clear control and Add vendor software source button.](images/osmh-software-source-add-uek8.png "UEK Release 8 selected, with arrows identifying the Name filter clear control and Add vendor software source button.")
 
-    1. On the main **Software sources** page, clear the **Name** filter and confirm that all four sources in the table above are **Active**. These are the four sources to select when creating the profile in Step 5. Leave **UEK Release 7** unselected for this profile.
+    1. **Replicate software source.** From the root list, select the Active sources missing from your workshop compartment. Choose **Actions > Replicate software source**, select your workshop compartment as the destination, then select **Replicate**. [Replicating vendor software sources](https://docs.oracle.com/en-us/iaas/osmh/doc/replicate-vendor-software-sources.htm)
+
+    1. Switch the **Compartment** filter back to your workshop compartment. Clear the **Name** filter and confirm all four sources show **Active** before creating the profile.
 
 1. Open **Profiles > Create profile**. Enter a unique name such as `ol-migrate-osmh-oci-STUDENT_ID`, replacing `STUDENT_ID` with your suffix. Select your lab compartment and the following settings:
 
@@ -153,7 +149,7 @@ These prerequisites apply to Tasks 1 through 5 on the migrated VM.
     | OS version | Oracle Linux 9 |
     | Architecture | x86\_64 |
     | Profile type | Software source |
-    | Software sources | The Oracle Linux 9 sources added in Step 4 |
+    | Software sources | The four Active sources you verified on the Software sources page |
 
     ![The four Oracle Linux 9 software sources selected for the OSMH registration profile.](images/osmh-profile-software-sources.png "The four Oracle Linux 9 software sources selected for the OSMH registration profile.")
 
@@ -221,11 +217,31 @@ These prerequisites apply to Tasks 1 through 5 on the migrated VM.
 
     ![NetworkManager has a newer installed version after the update, Apache is active, and the application returns MIGRATION_WORKLOAD_OK.](images/osmh-package-application-verification.png "NetworkManager has a newer installed version after the update, Apache is active, and the application returns MIGRATION_WORKLOAD_OK.")
 
-1. Confirm the instance remains Active in OSMH. Keep the VM, profile, networking, and workshop results until you finish Lab 8.
+1. Confirm the instance remains Active in OSMH.
 
-    Continue to Lab 8 to automate the verification checks on this same VM.
+## Task 6: Save your results and clean up OCI resources
 
-You may now **proceed to the next lab**.
+1. Save your package update result and any OSMH job history you need. Confirm the migration reports you downloaded in Lab 5 open on your computer. Copy any other files you want to keep from the VM before terminating it.
+
+1. Open your workshop resource inventory. Confirm each resource belongs to this workshop and record anything you intentionally retain. Retained resources can incur charges.
+
+1. In OSMH, save any needed job history and wait for running work requests to finish. Open **Instances**, select the workshop VM, and select **Unregister**. Keep the VM and agent running until unregistering completes. Confirm that the instance disappears from OSMH. Unregistering removes its job history; disabling the plugin alone does not remove its registration. See [the OSMH unregister procedure](https://docs.oracle.com/en-us/iaas/osmh/doc/unregister-instance.htm).
+
+1. Delete the registration profile created for this workshop after no instances use it. Remove only software sources added exclusively for this workshop and no longer referenced. Keep shared vendor sources and profiles.
+
+1. In **Compute > Instances**, open `ol-migrate-rhel-source` and select **Terminate**. Select the option to permanently delete its attached boot volume. Confirm the instance and compartment before submitting. This deletes the workshop VM and its on-VM files.
+
+1. Open **Block Storage > Boot volumes** and **Boot volume backups**. Delete any workshop boot volumes, optional backups, and volumes restored during recovery that you no longer need. Check for additional recovery instances before removing their disks.
+
+1. Open **Compute > Custom images** and delete the imported workshop image when it is no longer needed. If you created your own Object Storage export, remove that workshop object and its pre-authenticated request. Do not delete the workshop owner's shared image.
+
+1. Open the workshop VCN and use **Delete VCN** to review and remove its dependencies. Remove only workshop resources. Check public and private subnets, VNIC attachments, gateways, security lists or NSGs, route tables, DHCP options, and any reserved public IP. The wizard can create unused private-subnet and gateway resources; include them in this check.
+
+1. Ask the tenancy administrator to remove policies and dynamic groups created solely for this workshop after confirming no other resources use them. Remove a dedicated workshop group or compartment only if empty and unused. Keep shared IAM resources.
+
+1. Recheck Compute, storage, images, networking, and OSMH in the workshop region and compartment. Review Cost Analysis later because usage data can arrive after cleanup. Stopping a VM alone does not remove its storage or backups.
+
+    You have completed the tenancy workshop.
 
 ## Learn More
 

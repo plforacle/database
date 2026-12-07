@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In this lab, you launch the imported custom image as an actual RHEL VM. You then register and update RHEL, deploy an Apache workload, and remove Red Hat registration before capturing and exporting the reusable image. This is an instructor preparation lab. Students create their own network, import the prepared image, and verify their instance in Student Lab 1. They assess readiness and run the migration dry run in Student Lab 3.
+In this lab, you launch the imported custom image as an actual RHEL VM. You then register and update RHEL, deploy an Apache workload, and remove Red Hat registration before capturing and exporting the reusable image. This is an instructor preparation lab. Students create their own network, import the prepared image, and verify their instance in Student Lab 1. They assess readiness and run the migration dry run in Student Lab 4.
 
 ### Objectives
 
@@ -143,16 +143,18 @@ Estimated Time: 50 minutes
 
     ```bash
     <copy>
-    sudo dnf repolist
-    sudo dnf makecache
+    sudo dnf --releasever=9.8 repolist
+    sudo dnf --releasever=9.8 makecache --refresh
     </copy>
     ```
 
-4. Update the source system:
+    Confirm that both repositories are reachable for release 9.8. If either metadata download fails, resolve access to the 9.8 content before updating the preparation VM.
+
+4. Update the source system using the same RHEL minor release:
 
     ```bash
     <copy>
-    sudo dnf update -y
+    sudo dnf --releasever=9.8 update -y
     </copy>
     ```
 
@@ -194,9 +196,11 @@ Estimated Time: 50 minutes
 
     ```bash
     <copy>
-    sudo dnf install -y httpd firewalld curl policycoreutils
+    sudo dnf --releasever=9.8 install -y httpd firewalld curl policycoreutils
     </copy>
     ```
+
+    These packages prepare the Apache baseline. Students check and install the Shipment Tracker dependencies on their own VM in Student Lab 2.
 
 2. Create the static application page:
 
@@ -340,7 +344,7 @@ Estimated Time: 50 minutes
 
 8. Confirm that the application still opens at `http://<public-ip>/` before saving the prepared custom image.
 
-    Continue with Tasks 7 and 8 to capture and export the image. Student Lab 1 creates the destination network, imports the image, and verifies a new instance. Students assess readiness in Student Lab 3 and do not register the destination VM with Red Hat.
+    Continue with Tasks 7 and 8 to capture and export the image. Student Lab 1 creates the destination network, imports the image, and verifies a new instance. Students assess readiness in Student Lab 4 and do not register the destination VM with Red Hat.
 
 ## Task 7: Capture the prepared source image
 
@@ -366,7 +370,7 @@ Estimated Time: 50 minutes
 
     OCI format includes the disk and OCI launch metadata. The raw image imported in Lab 1 used QCOW2; this prepared export uses OCI format.
 
-    This new export is a candidate image. The current tenancy workshop expects the existing validated artifact `rhel-9-8-apache-source-image-20261025-0915`. Do not overwrite or relabel that artifact. Pilot the candidate through Student Labs 1 and 3 through 8 before approving it as a replacement. Complete optional Student Lab 2 if it is part of your delivery. Record its object name, SHA-256 checksum, and test results. Before using an approved replacement, update the expected artifact in [Student Lab 1](../environment/environment.md) and the [instructor handoff](../instructor-introduction/instructor-introduction.md) together.
+    This new export is a candidate image. The current tenancy workshop expects the existing validated artifact `rhel-9-8-apache-source-image-20261025-0915`. Do not overwrite or relabel that artifact. Pilot the candidate through Student Labs 1, 2, and 4 through 8 before approving it as a replacement. Complete optional Student Lab 3 if it is part of your delivery. Record its object name, SHA-256 checksum, and test results. Before using an approved replacement, update the expected artifact in [Student Lab 1](../environment/environment.md) and the [instructor handoff](../instructor-introduction/instructor-introduction.md) together.
 
 5. Select **Export image**. Wait for the image to return to Available and confirm the exported object is present in the bucket.
 
@@ -384,7 +388,25 @@ Estimated Time: 50 minutes
 
     The bucket stays private. The PAR grants access to this object to anyone holding the URL, so do not publish it in the workshop or screenshots.
 
-Follow the Student Handoff checklist in the [instructor introduction](../instructor-introduction/instructor-introduction.md). Complete the candidate pilot and required OSMH and Automation Engine checks before approving a replacement image. Students use their own tenancy and begin with Introduction and the shared Get Started page before Student Lab 1.
+9. During the Student Lab 1 pilot, launch a fresh VM from the exported image with a learner key pair distinct from the preparation key. On your workstation, record the SHA-256 fingerprint of the learner public key you uploaded. For the default Student Lab 1 key name, run:
+
+    ```text
+    <copy>
+    ssh-keygen -E sha256 -lf "$HOME/.ssh/ol-migrate.pub"
+    </copy>
+    ```
+
+    Connect to the pilot VM as `cloud-user` using the learner key. In that SSH session, list the fingerprints authorized for the account:
+
+    ```bash
+    <copy>
+    ssh-keygen -E sha256 -lf "$HOME/.ssh/authorized_keys"
+    </copy>
+    ```
+
+    Expect exactly one entry with the learner fingerprint. If login fails, a fingerprint differs, or an extra key appears, withhold the export. Correct the authorized keys on the image-building copy, capture a new candidate, and repeat this check on a fresh pilot VM. Save the successful result with the candidate's test results.
+
+    Follow the Student Handoff checklist in the [instructor introduction](../instructor-introduction/instructor-introduction.md). Complete the candidate pilot and required OSMH checks before approving a replacement image. Students use their own tenancy and begin with Introduction and the shared Get Started page before Student Lab 1.
 
 ## Learn More
 

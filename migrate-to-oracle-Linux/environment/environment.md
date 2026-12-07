@@ -18,7 +18,7 @@ Estimated Time: 45 minutes
 
 ### Prerequisites
 
-- Your own OCI tenancy and permission to create networking, import a custom image, and launch a VM in a workshop compartment.
+- Your own OCI tenancy and permission to create networking, import a custom image, and launch a VM in a workshop compartment. Have the tenancy administrator complete [Administrator setup](../administrator-setup/administrator-setup.md) before you start.
 - Available capacity for `VM.Standard.E5.Flex` with 1 OCPU, 12 GB RAM, and a boot volume of at least 50 GB or the image minimum.
 - A local browser and terminal. Task 1 checks the SSH tools and creates your key pair.
 - Access to the prepared RHEL 9.8 image URL for Task 5.
@@ -159,14 +159,14 @@ Estimated Time: 45 minutes
 
     ![The Security tab identifies the default security list for the workshop VCN.](images/16-default-security-list.png "The Security tab identifies the default security list for the workshop VCN.")
 
-1. Confirm that the existing stateful TCP port 22 ingress rule uses source CIDR `0.0.0.0/0`. If the rule is missing, add it with source type **CIDR**, source CIDR `0.0.0.0/0`, source port range **All**, and destination port **22**.
+1. Identify your workstation's public IPv4 address using your organization's approved method. In the dedicated workshop subnet, set the stateful SSH ingress rule to source type **CIDR**, source `<your-public-ip>/32`, source port range **All**, and destination TCP port **22**. Edit the existing SSH rule if it allows a broader range.
 
 1. Add a stateful TCP ingress rule for HTTP with these values:
 
     | Field | Value |
     | --- | --- |
     | Source type | CIDR |
-    | Source CIDR | `0.0.0.0/0` |
+    | Source CIDR | `<your-public-ip>/32` |
     | IP protocol | TCP |
     | Source port range | All |
     | Destination port range | 80 |
@@ -174,7 +174,7 @@ Estimated Time: 45 minutes
 
     ![The Add ingress rules control opens the rule form.](images/17-add-ingress-rules-default-security-list.png "The Add ingress rules control opens the rule form.")
 
-1. Confirm that TCP ports 22 and 80 allow source CIDR `0.0.0.0/0`. Keep existing ICMP and egress rules.
+1. Use your workstation CIDR for both SSH and HTTP, including when the example screenshot shows a different source. Check for broader SSH or HTTP rules on this workshop subnet and its instance network security groups. Keep the existing ICMP and egress rules.
 
 1. Confirm that the public subnet has a `0.0.0.0/0` route to the internet gateway.
 
@@ -296,9 +296,7 @@ Estimated Time: 45 minutes
 
     ![Apache serves the workshop page with the application marker.](images/application-after-migration.png "Apache serves the workshop page with the application marker.")
 
-1. Continue to Lab 3 on this instance to assess migration readiness. For additional Linux command-line practice, complete optional Lab 2 before Lab 3.
-
-You may now **proceed to the next lab**.
+1. Continue to Lab 2 and deploy Shipment Tracker on this same RHEL instance.
 
 ## Learn More
 
